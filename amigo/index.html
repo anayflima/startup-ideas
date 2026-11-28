@@ -7,39 +7,39 @@
 html{background:#f6f1ef}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,Roboto,sans-serif;color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 0% 0%,rgba(255,99,112,.45),transparent 60%),radial-gradient(55vmax 55vmax at 100% 25%,rgba(52,199,120,.33),transparent 60%),radial-gradient(60vmax 60vmax at 40% 110%,rgba(255,204,92,.42),transparent 60%),#f6f1ef}
-header{text-align:center;padding:44px 20px 6px;position:relative;z-index:1}
-header .badge{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;font-size:44px;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(179,18,42,.18),inset 0 1px 0 rgba(255,255,255,.9);animation:float 4s ease-in-out infinite}
+header{text-align:center;padding:24px 16px 0;position:relative;z-index:1}
+header .badge{width:60px;height:60px;margin:0 auto 8px;border-radius:19px;display:grid;place-items:center;font-size:32px;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(179,18,42,.18),inset 0 1px 0 rgba(255,255,255,.9);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
-header h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.035em;background:linear-gradient(135deg,#c8102e,#e0313f 45%,#1f9d61);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:6px 0 0;color:var(--m);font-weight:500;font-size:16px}
-main{position:relative;z-index:1;max-width:560px;margin:8px auto 20px;padding:0 16px}
-.card{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);border-radius:28px;padding:20px 18px;margin:16px 0;box-shadow:0 12px 40px rgba(60,20,30,.10),inset 0 1px 0 rgba(255,255,255,.85)}
-h2{font-size:21px;margin:0 0 12px;font-weight:700;letter-spacing:-.02em}
-.card p{line-height:1.45}
-.rules{padding:0;list-style:none;margin:12px 0 0;display:grid;gap:8px}.rules li{margin:0;padding:12px 14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:18px;line-height:1.4}
-label{display:block;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:18px 4px 7px;color:var(--m)}
-input{width:100%;padding:14px 16px;border:1px solid rgba(255,255,255,.75);border-radius:16px;font-size:17px;font-family:inherit;background:rgba(255,255,255,.72);color:var(--t);transition:.2s}input::placeholder{color:#a1a1a6}input:focus{outline:0;background:#fff;box-shadow:0 0 0 4px rgba(31,157,97,.18)}input+input{margin-top:8px}
-button,a.sm{font:inherit;border:0;border-radius:999px;padding:14px 20px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .15s}
+header h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.035em;background:linear-gradient(135deg,#c8102e,#e0313f 45%,#1f9d61);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:4px 0 0;color:var(--m);font-weight:500;font-size:14px}
+main{position:relative;z-index:1;max-width:560px;margin:4px auto 12px;padding:0 12px}
+.card{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);border-radius:22px;padding:14px 14px;margin:10px 0;box-shadow:0 12px 40px rgba(60,20,30,.10),inset 0 1px 0 rgba(255,255,255,.85)}
+h2{font-size:18px;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.card p{line-height:1.4;margin:6px 0}
+.rules{padding:0;list-style:none;margin:8px 0 0;display:grid;gap:6px}.rules li{margin:0;padding:8px 12px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:18px;line-height:1.4}
+label{display:block;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:12px 4px 5px;color:var(--m)}
+input{width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.75);border-radius:14px;font-size:16px;font-family:inherit;background:rgba(255,255,255,.72);color:var(--t);transition:.2s}input::placeholder{color:#a1a1a6}input:focus{outline:0;background:#fff;box-shadow:0 0 0 4px rgba(31,157,97,.18)}input+input{margin-top:8px}
+button,a.sm{font:inherit;border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .15s}
 button:active,a.sm:active{transform:scale(.97)}
-.pri{background:linear-gradient(180deg,#2bb673,#1f9d61);color:#fff;width:100%;margin-top:18px;font-size:17px;box-shadow:0 8px 20px rgba(31,157,97,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+.pri{background:linear-gradient(180deg,#2bb673,#1f9d61);color:#fff;width:100%;margin-top:12px;font-size:16px;box-shadow:0 8px 20px rgba(31,157,97,.30),inset 0 1px 0 rgba(255,255,255,.35)}
 .red{background:linear-gradient(180deg,#ff4b5c,#d91f36);box-shadow:0 8px 20px rgba(217,31,54,.30),inset 0 1px 0 rgba(255,255,255,.35)}
-.sm,a.sm{padding:9px 15px;font-size:14px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);color:var(--rd);text-decoration:none;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.sm,a.sm{padding:7px 13px;font-size:14px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);color:var(--rd);text-decoration:none;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 button:disabled{opacity:.55}
-.people{list-style:none;padding:0;margin:0}.people li{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(0,0,0,.06);gap:8px;flex-wrap:wrap}.people li:last-child{border-bottom:0}
+.people{list-style:none;padding:0;margin:0}.people li{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.06);gap:8px;flex-wrap:wrap}.people li:last-child{border-bottom:0}
 .ok{color:var(--g);font-weight:600}.wait{color:#c27c0e;font-weight:600}.muted{color:var(--m);font-size:14px}
-.big{font-size:44px;font-weight:800;letter-spacing:-.035em;text-align:center;margin:6px 0;background:linear-gradient(135deg,#c8102e,#ff4b5c 50%,#e9b949);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+.big{font-size:38px;font-weight:800;letter-spacing:-.035em;text-align:center;margin:6px 0;background:linear-gradient(135deg,#c8102e,#ff4b5c 50%,#e9b949);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
-.wish{padding:13px 15px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:18px;margin:10px 0;word-break:break-word;box-shadow:0 4px 14px rgba(0,0,0,.04)}.wish a{color:var(--g);font-weight:600;word-break:break-all}
+.wish{padding:10px 12px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:16px;margin:7px 0;word-break:break-word;box-shadow:0 4px 14px rgba(0,0,0,.04)}.wish a{color:var(--g);font-weight:600;word-break:break-all}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.msg{text-align:center;padding:8px;font-weight:600}
-.bar{height:10px;background:rgba(120,120,128,.16);border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34c77b,#1f9d61);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar{height:10px;background:rgba(120,120,128,.16);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34c77b,#1f9d61);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(29,29,31,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:5;font-weight:600}#toast.show{opacity:1}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 #snow i{position:absolute;font-style:normal;line-height:1;animation:spark ease-in-out infinite}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(90deg)}}
-footer{position:relative;z-index:1;text-align:center;color:var(--m);font-weight:500;padding:6px 0 40px;font-size:15px}
+footer{position:relative;z-index:1;text-align:center;color:var(--m);font-weight:500;padding:2px 0 24px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<div id="snow" aria-hidden="true"></div><header><div class="badge">🎄</div><h1>Amigo secreto</h1><p id="sub">da família</p></header>
+<div id="snow" aria-hidden="true"></div><header><div class="badge">🎄</div><h1>Amigo secreto</h1><p id="sub">Da família Yoon Vines Caixeta Faria de Lima</p></header>
 <main id="app"><div class="card msg">Carregando… ⛄</div></main><div id="toast"></div><footer>Feliz Natal ✨</footer>
 <script>
 const API_R='https://ep-sweet-heart-b9jc9c7i.apirest.c-7.eu-central-1.aws.neon.tech/neondb/rest/v1',API_A='https://ep-sweet-heart-b9jc9c7i.neonauth.c-7.eu-central-1.aws.neon.tech/neondb/auth/token/anonymous';
@@ -62,19 +62,19 @@ window.addEventListener('hashchange',()=>location.reload());
 function fail(e){$('#app').innerHTML='<div class="card msg">'+(e.code==='28000'?'Esse link não vale mais. Peça um novo link para a Ana 🙂':'Ops: '+esc(e.message))+'<br><br><button class="sm" onclick="location.reload()">Tentar de novo</button></div>'}
 let ME=null,revealed=false;
 async function loadMe(){try{ME=await rpc('as_me',{p_key:K});renderMe()}catch(e){fail(e)}}
-function renderMe(){const g=ME.game,me=ME.me,w=me.wishes||[];document.title=g.title+' 🎁';$('#sub').textContent=g.title;let h='<div class="card"><h2>Oi, '+esc(me.name)+'! 👋</h2>';
-if(!g.drawn)h+='<p>Deixe aqui <b>3 sugestões</b> de presente para quem tirar você.</p><ul class="rules"><li>🎁 3 sugestões, com link se quiser</li><li>💰 Valor mínimo do presente: <b>R$ '+g.min_value+'</b></li><li>🎲 Quando todo mundo preencher, é feito o sorteio e aqui mesmo aparece quem você tirou</li></ul>';else h+='<p>O sorteio já foi feito! 🎉 Valor mínimo do presente: <b>R$ '+g.min_value+'</b>.</p>';h+='</div>';
+function renderMe(){const g=ME.game,me=ME.me,w=me.wishes||[];document.title=g.title+' 🎁';let h='<div class="card"><h2>Oi, '+esc(me.name)+'! 👋</h2>';
+if(!g.drawn)h+='<p>Deixe aqui <b>3 sugestões</b> de presente para quem tirar você.</p><ul class="rules"><li>🎁 3 sugestões de presente</li><li>💰 Valor mínimo do presente: <b>R$ '+g.min_value+'</b></li><li>🎲 Quando todo mundo preencher, é feito o sorteio e aqui mesmo aparece quem você tirou</li></ul>';else h+='<p>O sorteio já foi feito! 🎉 Valor mínimo do presente: <b>R$ '+g.min_value+'</b>.</p>';h+='</div>';
 if(g.drawn&&ME.target){const t=ME.target,tw=(t.wishes||[]).filter(filled);h+='<div class="card"><h2>Seu amigo secreto</h2>';if(!revealed)h+='<p class="muted">Abra quando ninguém estiver olhando 🤫</p><button class="pri red" id="rev">Revelar quem eu tirei 🎁</button>';else h+='<p class="muted" style="text-align:center;margin:0">Você tirou</p><div class="big">'+esc(t.name)+'</div><p class="muted" style="text-align:center">É segredo! 🤫 Mínimo R$ '+g.min_value+'</p>'+(tw.length?'<h2>O que '+esc(t.name)+' pediu</h2>'+wl(tw):'<p>'+esc(t.name)+' ainda não colocou sugestões. Volte aqui mais tarde.</p>');h+='</div>'}
-h+='<div class="card"><h2>'+(g.drawn?'Minhas sugestões':'Suas 3 sugestões')+'</h2>';for(let i=0;i<3;i++){const x=w[i]||{};h+='<label>Sugestão '+(i+1)+'</label><input id="t'+i+'" maxlength="300" placeholder="O que você quer (ex.: blusa preta M)" value="'+esc(x.t)+'"><input id="u'+i+'" maxlength="800" inputmode="url" autocapitalize="off" placeholder="Link da loja (opcional)" value="'+esc(x.u)+'">'}h+='<button class="pri" id="save">Salvar sugestões</button><div class="msg" id="sm"></div></div>';
+h+='<div class="card"><h2>'+(g.drawn?'Minhas sugestões':'Suas 3 sugestões')+'</h2>';for(let i=0;i<3;i++){const x=w[i]||{};h+='<label>Sugestão '+(i+1)+'</label><input id="t'+i+'" maxlength="300" placeholder="O que você quer (ex.: blusa preta M)" value="'+esc(x.t)+'">'}h+='<button class="pri" id="save">Salvar sugestões</button><div class="msg" id="sm"></div></div>';
 const ps=ME.people||[],dn=ps.filter(p=>p.n>=3).length;h+='<div class="card"><h2>Quem já preencheu ('+dn+'/'+ps.length+')</h2>'+bar(dn,ps.length)+'<ul class="people">'+ps.map(p=>'<li><span>'+esc(p.name)+(p.me?' (você)':'')+'</span>'+(p.n>=3?'<span class="ok">✓ pronto</span>':'<span class="wait">'+p.n+'/3</span>')+'</li>').join('')+'</ul></div>';
 $('#app').innerHTML=h;const rv=$('#rev');if(rv)rv.onclick=()=>{revealed=true;renderMe();rpc('as_seen',{p_key:K}).catch(()=>{})};$('#save').onclick=save}
-async function save(){const ws=[];for(let i=0;i<3;i++)ws.push({t:$('#t'+i).value.trim(),u:$('#u'+i).value.trim()});const n=ws.filter(filled).length,f=3-n;const b=$('#save');b.disabled=true;b.textContent='Salvando…';try{ME=await rpc('as_save',{p_key:K,p_wishes:ws});renderMe();$('#sm').innerHTML=n>=3?'<span class="ok">Salvo ✓ Obrigada!</span>':'<span class="wait">Salvo. Falta'+(f>1?'m ':' ')+f+' sugest'+(f>1?'ões':'ão')+'</span>';$('#sm').scrollIntoView({block:'center'})}catch(e){b.disabled=false;b.textContent='Salvar sugestões';$('#sm').textContent='Erro: '+e.message}}
+async function save(){const ws=[];for(let i=0;i<3;i++)ws.push({t:$('#t'+i).value.trim(),u:''});const n=ws.filter(filled).length,f=3-n;const b=$('#save');b.disabled=true;b.textContent='Salvando…';try{ME=await rpc('as_save',{p_key:K,p_wishes:ws});renderMe();$('#sm').innerHTML=n>=3?'<span class="ok">Salvo ✓ Obrigada!</span>':'<span class="wait">Salvo. Falta'+(f>1?'m ':' ')+f+' sugest'+(f>1?'ões':'ão')+'</span>';$('#sm').scrollIntoView({block:'center'})}catch(e){b.disabled=false;b.textContent='Salvar sugestões';$('#sm').textContent='Erro: '+e.message}}
 let HS=null;
 async function loadHost(q){try{HS=await rpc('as_host',{p_key:H});renderHost()}catch(e){if(!q)fail(e)}}
 const L=p=>BASE+'#k='+p.token;
 const waMsg=p=>'Oi '+p.name+'! Esse é o seu link do amigo secreto da família 🎁 Coloque lá suas 3 sugestões de presente (mínimo R$ '+HS.game.min_value+'). Depois do sorteio é no mesmo link que você vê quem tirou: '+L(p);
 async function act(x,ok){try{HS=await rpc(x.fn,Object.assign({p_key:H},x.a||{}));renderHost();if(ok)toast(ok)}catch(e){alert(e.message)}}
-function renderHost(){const g=HS.game,ps=HS.people||[],dn=ps.filter(p=>p.n>=3).length,sn=ps.filter(p=>p.seen).length;document.title='Painel · '+g.title;$('#sub').textContent=g.title+' · painel da Ana';let h='<div class="card"><h2>Painel do sorteio</h2>';
+function renderHost(){const g=HS.game,ps=HS.people||[],dn=ps.filter(p=>p.n>=3).length,sn=ps.filter(p=>p.seen).length;document.title='Painel · '+g.title;$('#sub').textContent='Da família Yoon Vines Caixeta Faria de Lima · painel';let h='<div class="card"><h2>Painel do sorteio</h2>';
 if(!g.drawn){h+='<p><b>'+dn+' de '+ps.length+'</b> já colocaram as 3 sugestões.</p>'+bar(dn,ps.length);h+=(dn===ps.length&&ps.length>=3)?'<button class="pri red" id="draw">Fazer o sorteio 🎲</button>':'<p class="muted">Quando todos estiverem ✓, aparece o botão do sorteio.</p><button class="sm" id="force">Sortear mesmo assim</button>'}else{h+='<p>🎉 Sorteio feito em '+esc(new Date(g.drawn_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'.</p><p><b>'+sn+' de '+ps.length+'</b> já abriram quem tiraram.</p>'+bar(sn,ps.length)+'<p class="muted">Ninguém vê quem tirou quem, nem este painel. Cada pessoa só vê o próprio no seu link.</p>'}h+='</div>';
 h+='<div class="card"><h2>Participantes</h2><p class="muted">Mande para cada um o próprio link (o seu também está aqui).</p><ul class="people">'+ps.map(p=>'<li><div><b>'+esc(p.name)+'</b><br><span class="'+(p.n>=3?'ok':'wait')+'">'+(p.n>=3?'✓ 3 sugestões':p.n+'/3 sugestões')+'</span>'+(g.drawn?' · '+(p.seen?'<span class="ok">👀 já viu</span>':'<span class="wait">não abriu ainda</span>'):'')+'</div><div class="row"><button class="sm" data-c="'+p.id+'">Copiar link</button><a class="sm" href="https://wa.me/?text='+encodeURIComponent(waMsg(p))+'" target="_blank" rel="noopener">WhatsApp</a>'+(g.drawn?'':'<button class="sm" data-r="'+p.id+'" aria-label="Remover">✕</button>')+'</div></li>').join('')+'</ul>';
 if(!g.drawn)h+='<label>Adicionar pessoa</label><div class="row"><input id="nn" maxlength="60" placeholder="Nome" style="flex:1"><button class="sm" id="add">Adicionar</button></div>';h+='<button class="pri" id="all">Copiar todos os links</button></div>';
