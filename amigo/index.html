@@ -1,27 +1,48 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c8102e"><title>Amigo secreto da família 🎁</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d62839"><title>Amigo secreto da família 🎁</title>
 <style>
-:root{--r:#c8102e;--g:#0b6e4f;--bg:#fff8f0;--t:#222;--m:#6b6b6b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t)}
-header{background:linear-gradient(135deg,var(--r),#8e0c20);color:#fff;padding:22px 18px 30px;text-align:center}header h1{margin:0;font-size:25px}header p{margin:6px 0 0;opacity:.9}
-main{max-width:560px;margin:-16px auto 40px;padding:0 14px}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-h2{font-size:18px;margin:0 0 10px}.rules{padding-left:4px;list-style:none}.rules li{margin:6px 0}
-label{display:block;font-weight:600;margin:14px 0 4px}
-input{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit}input+input{margin-top:6px}
-button,a.sm{font:inherit;border:0;border-radius:12px;padding:12px 16px;font-weight:600;cursor:pointer}
-.pri{background:var(--g);color:#fff;width:100%;margin-top:14px;font-size:17px}.red{background:var(--r)}
-.sm,a.sm{padding:8px 11px;font-size:14px;background:#f1ece6;color:#333;text-decoration:none;display:inline-block}
-.people{list-style:none;padding:0;margin:0}.people li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0e8de;gap:8px;flex-wrap:wrap}
-.ok{color:var(--g);font-weight:600}.wait{color:#b7791f;font-weight:600}.muted{color:var(--m);font-size:14px}
-.big{font-size:32px;font-weight:800;color:var(--r);text-align:center;margin:6px 0}
-.wish{padding:10px 12px;background:#f7f3ee;border-radius:10px;margin:8px 0;word-break:break-word}.wish a{color:var(--g);word-break:break-all}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.msg{text-align:center;padding:8px;font-weight:600}
-.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1}
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap');
+:root{--r:#d62839;--rd:#9d0b1c;--g:#1b7f4d;--gd:#0f5132;--gold:#f4c95d;--bg:#fdf6ec;--t:#2b2b2b;--m:#6f6a64}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background-color:var(--bg);background-image:radial-gradient(#f2d4d4 1.3px,transparent 1.4px),radial-gradient(#d3e8da 1.3px,transparent 1.4px);background-size:30px 30px;background-position:0 0,15px 15px;min-height:100vh}
+header{position:relative;overflow:hidden;background:linear-gradient(165deg,#d62839,#9d0b1c);color:#fff;padding:40px 18px 58px;text-align:center}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:24px;background:radial-gradient(circle at 14px 24px,var(--bg) 14px,transparent 14.5px) 0 0/28px 24px repeat-x}
+.lights{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;padding:0 10px}
+.lights::before{content:'';position:absolute;left:0;right:0;top:9px;border-top:2px solid #4a3426}
+.lights i{position:relative;width:11px;height:17px;margin-top:10px;border-radius:50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:tw 1.4s ease-in-out infinite alternate}
+.lights i:nth-child(4n+1){--c:#ffd166}.lights i:nth-child(4n+2){--c:#06d6a0}.lights i:nth-child(4n+3){--c:#4cc9f0}.lights i:nth-child(4n){--c:#ff8fab}.lights i:nth-child(odd){animation-delay:.7s}
+@keyframes tw{from{opacity:.45;box-shadow:none}to{opacity:1}}
+header .deco{font-size:46px;line-height:1;margin-top:8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+header h1{margin:6px 0 0;font-family:'Mountains of Christmas',cursive;font-size:46px;letter-spacing:1px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+header p{margin:4px 0 0;font-weight:600;opacity:.95}
+main{position:relative;z-index:1;max-width:560px;margin:-14px auto 20px;padding:0 14px}
+.card{background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,var(--r) 0 9px,#fff 9px 18px) border-box;border:0;border-top:7px solid transparent;border-radius:20px;padding:18px 16px;margin:14px 0;box-shadow:0 6px 18px rgba(157,11,28,.10)}
+h2{font-size:19px;margin:0 0 10px;color:var(--gd);font-weight:800}
+.rules{padding-left:0;list-style:none;margin:10px 0 0}.rules li{margin:8px 0;padding:8px 12px;background:#f3faf5;border-radius:12px}
+label{display:block;font-weight:800;margin:16px 0 6px;color:var(--rd)}
+input{width:100%;padding:12px 14px;border:2px solid #f1e3d3;border-radius:14px;font-size:16px;font-family:inherit;background:#fffdf9}input:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(27,127,77,.15)}input+input{margin-top:7px}
+button,a.sm{font:inherit;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer}
+.pri{background:linear-gradient(#25a464,#1b7f4d);color:#fff;width:100%;margin-top:16px;font-size:17px;box-shadow:0 4px 0 var(--gd)}.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
+.red{background:linear-gradient(#e63946,#c1121f);box-shadow:0 4px 0 #8d0b19}.red:active{box-shadow:0 1px 0 #8d0b19}
+.sm,a.sm{padding:8px 13px;font-size:14px;background:#fdecea;color:var(--rd);text-decoration:none;display:inline-block}
+button:disabled{opacity:.6}
+.people{list-style:none;padding:0;margin:0}.people li{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:2px dotted #f0dfcf;gap:8px;flex-wrap:wrap}.people li:last-child{border-bottom:0}
+.ok{color:var(--g);font-weight:800}.wait{color:#c77d12;font-weight:800}.muted{color:var(--m);font-size:14px}
+.big{font-family:'Mountains of Christmas',cursive;font-size:48px;font-weight:700;color:var(--r);text-align:center;margin:4px 0;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.wish{padding:11px 13px;background:#fff8ec;border-left:5px solid var(--gold);border-radius:12px;margin:9px 0;word-break:break-word}.wish a{color:var(--g);font-weight:700;word-break:break-all}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.msg{text-align:center;padding:8px;font-weight:700}
+.bar{height:12px;background:#f3e6d8;border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;border-radius:8px;background:repeating-linear-gradient(-45deg,#1b7f4d 0 8px,#25a464 8px 16px);transition:width .6s}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:5;font-weight:700}#toast.show{opacity:1}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#snow i{position:absolute;top:-24px;color:#fff;text-shadow:0 0 3px rgba(80,120,150,.45);font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(200deg)}}
+footer{position:relative;z-index:1;text-align:center;color:var(--rd);font-weight:800;padding:6px 0 34px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<header><h1>🎁 Amigo secreto</h1><p id="sub">da família</p></header>
-<main id="app"><div class="card msg">Carregando…</div></main><div id="toast"></div>
+<div id="snow" aria-hidden="true"></div><header><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="deco">🎄</div><h1>Amigo secreto</h1><p id="sub">da família</p></header>
+<main id="app"><div class="card msg">Carregando… ⛄</div></main><div id="toast"></div><footer>Feliz Natal! 🎅🎁✨</footer>
 <script>
 const API_R='https://ep-sweet-heart-b9jc9c7i.apirest.c-7.eu-central-1.aws.neon.tech/neondb/rest/v1',API_A='https://ep-sweet-heart-b9jc9c7i.neonauth.c-7.eu-central-1.aws.neon.tech/neondb/auth/token/anonymous';
 const BASE=location.origin+location.pathname;
@@ -44,9 +65,9 @@ function fail(e){$('#app').innerHTML='<div class="card msg">'+(e.code==='28000'?
 let ME=null,revealed=false;
 async function loadMe(){try{ME=await rpc('as_me',{p_key:K});renderMe()}catch(e){fail(e)}}
 function renderMe(){const g=ME.game,me=ME.me,w=me.wishes||[];document.title=g.title+' 🎁';$('#sub').textContent=g.title;let h='<div class="card"><h2>Oi, '+esc(me.name)+'! 👋</h2>';
-if(!g.drawn)h+='<p>Deixe aqui <b>3 sugestões</b> de presente para quem tirar você.</p><ul class="rules"><li>🎁 3 sugestões, pode pôr o link da Shein</li><li>💰 Valor mínimo do presente: <b>R$ '+g.min_value+'</b></li><li>🎲 Quando todo mundo preencher, a Ana faz o sorteio e aqui mesmo aparece quem você tirou</li></ul>';else h+='<p>O sorteio já foi feito! 🎉 Valor mínimo do presente: <b>R$ '+g.min_value+'</b>.</p>';h+='</div>';
+if(!g.drawn)h+='<p>Deixe aqui <b>3 sugestões</b> de presente para quem tirar você.</p><ul class="rules"><li>🎁 3 sugestões, com link se quiser</li><li>💰 Valor mínimo do presente: <b>R$ '+g.min_value+'</b></li><li>🎲 Quando todo mundo preencher, a Ana faz o sorteio e aqui mesmo aparece quem você tirou</li></ul>';else h+='<p>O sorteio já foi feito! 🎉 Valor mínimo do presente: <b>R$ '+g.min_value+'</b>.</p>';h+='</div>';
 if(g.drawn&&ME.target){const t=ME.target,tw=(t.wishes||[]).filter(filled);h+='<div class="card"><h2>Seu amigo secreto</h2>';if(!revealed)h+='<p class="muted">Abra quando ninguém estiver olhando 🤫</p><button class="pri red" id="rev">Revelar quem eu tirei 🎁</button>';else h+='<p class="muted" style="text-align:center;margin:0">Você tirou</p><div class="big">'+esc(t.name)+'</div><p class="muted" style="text-align:center">É segredo! 🤫 Mínimo R$ '+g.min_value+'</p>'+(tw.length?'<h2>O que '+esc(t.name)+' pediu</h2>'+wl(tw):'<p>'+esc(t.name)+' ainda não colocou sugestões. Volte aqui mais tarde.</p>');h+='</div>'}
-h+='<div class="card"><h2>'+(g.drawn?'Minhas sugestões':'Suas 3 sugestões')+'</h2>';for(let i=0;i<3;i++){const x=w[i]||{};h+='<label>Sugestão '+(i+1)+'</label><input id="t'+i+'" maxlength="300" placeholder="O que você quer (ex.: blusa preta M)" value="'+esc(x.t)+'"><input id="u'+i+'" maxlength="800" inputmode="url" autocapitalize="off" placeholder="Link (opcional, ex.: da Shein)" value="'+esc(x.u)+'">'}h+='<button class="pri" id="save">Salvar sugestões</button><div class="msg" id="sm"></div></div>';
+h+='<div class="card"><h2>'+(g.drawn?'Minhas sugestões':'Suas 3 sugestões')+'</h2>';for(let i=0;i<3;i++){const x=w[i]||{};h+='<label>Sugestão '+(i+1)+'</label><input id="t'+i+'" maxlength="300" placeholder="O que você quer (ex.: blusa preta M)" value="'+esc(x.t)+'"><input id="u'+i+'" maxlength="800" inputmode="url" autocapitalize="off" placeholder="Link da loja (opcional)" value="'+esc(x.u)+'">'}h+='<button class="pri" id="save">Salvar sugestões</button><div class="msg" id="sm"></div></div>';
 const ps=ME.people||[],dn=ps.filter(p=>p.n>=3).length;h+='<div class="card"><h2>Quem já preencheu ('+dn+'/'+ps.length+')</h2>'+bar(dn,ps.length)+'<ul class="people">'+ps.map(p=>'<li><span>'+esc(p.name)+(p.me?' (você)':'')+'</span>'+(p.n>=3?'<span class="ok">✓ pronto</span>':'<span class="wait">'+p.n+'/3</span>')+'</li>').join('')+'</ul></div>';
 $('#app').innerHTML=h;const rv=$('#rev');if(rv)rv.onclick=()=>{revealed=true;renderMe();rpc('as_seen',{p_key:K}).catch(()=>{})};$('#save').onclick=save}
 async function save(){const ws=[];for(let i=0;i<3;i++)ws.push({t:$('#t'+i).value.trim(),u:$('#u'+i).value.trim()});const n=ws.filter(filled).length,f=3-n;const b=$('#save');b.disabled=true;b.textContent='Salvando…';try{ME=await rpc('as_save',{p_key:K,p_wishes:ws});renderMe();$('#sm').innerHTML=n>=3?'<span class="ok">Salvo ✓ Obrigada!</span>':'<span class="wait">Salvo. Falta'+(f>1?'m ':' ')+f+' sugest'+(f>1?'ões':'ão')+'</span>';$('#sm').scrollIntoView({block:'center'})}catch(e){b.disabled=false;b.textContent='Salvar sugestões';$('#sm').textContent='Erro: '+e.message}}
@@ -70,4 +91,6 @@ const fo=$('#force');if(fo)fo.onclick=()=>{if(confirm('Ainda tem gente sem as 3 
 const un=$('#undo');if(un)un.onclick=()=>{if(confirm('Desfazer o sorteio? Todo mundo perde quem tirou.'))act({fn:'as_undraw'},'Sorteio desfeito')}}
 setInterval(()=>{if(mode==='host'&&HS&&document.visibilityState==='visible'){const nn=$('#nn');if(!(nn&&(nn.value||document.activeElement===nn)))loadHost(true)}},20000);
 if(mode==='me')loadMe();else if(mode==='host')loadHost();else $('#app').innerHTML='<div class="card msg">Abra pelo link que você recebeu no WhatsApp 🎁</div>';
+
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=document.getElementById('snow');for(var i=0;i<24;i++){var f=document.createElement('i');f.textContent=Math.random()<.6?'❄':'•';f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(8+Math.random()*12)+'px';f.style.opacity=(.35+Math.random()*.5).toFixed(2);f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';s.appendChild(f)}})();
 </script></body></html>
