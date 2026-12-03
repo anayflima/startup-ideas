@@ -169,7 +169,33 @@ function closeM(){const m=$('#modal');m.hidden=true;m.innerHTML='';delete m.data
 function saveEdit(){const d=$('#md').value,st=$('#ms').value,en=$('#me2').value;if(!d||!st)return toast('Pick a date and a start time');const ox=MID?S.entries.find(z=>z.id===MID):null;let s=+new Date(d+'T'+st);if(ox&&ymd(ox.s)===d&&tm(ox.s)===st)s=ox.s;let e=null;if(en){if(en===st){if(ox&&ox.e&&s===ox.s&&ox.e>ox.s&&ox.e-ox.s<60000)e=ox.e;else return toast('End must be after start')}else{e=+new Date(d+'T'+en);if(en<st)e=addDays(e,1);if(ox&&ox.e&&tm(ox.e)===en&&Math.abs(ox.e-e)<60000&&ox.e>s)e=ox.e}}if(e&&e>now()+60000)return toast('End is in the future');if(e&&e-s>DAY)return toast('An entry can be at most 24h');if(!e&&s>now())return toast('Start is in the future');const k=mastersEnabled()?$('#mp').value:($('#mp').checked?'personal':'work');const p={p_id:MID||null,p_start:new Date(s).toISOString(),p_end:e?new Date(e).toISOString():null,p_note:toNote($('#mn').value.trim(),k),p_nw:k!=='work'},edit=!!MID;closeM();act('hr_save_entry',p,edit?'Entry updated':'Time added ✓')}
 function delEdit(){if(!MID||!confirm('Delete this entry?'))return;const id=MID;closeM();act('hr_delete_entry',{p_id:id},'Deleted')}
 function delOff(ids){if(!confirm('Remove these days off?'))return;SEQ++;PEND++;sync();Q=Q.then(async()=>{let d=null;try{for(const id of ids)d=await rpc('hr_delete_off',{p_id:id});if(d&&PEND===1)load(d);toast('Removed')}catch(e){toast('⚠️ '+e.message)}finally{PEND--;sync();refresh()}})}
-function copy(t){const done=()=>toast('Copied ✓');const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){prompt('Copy this:',t)}a.remove()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb()}
+function copyWithSelection(t){
+ const prev=document.activeElement,sel=window.getSelection(),ranges=[];
+ if(sel)for(let i=0;i<sel.rangeCount;i++)ranges.push(sel.getRangeAt(i).cloneRange());
+ const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.tabIndex=-1;
+ a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none';
+ // Pass the exact plain text (including config line breaks) through the copy event.
+ const onCopy=e=>{if(e.clipboardData){e.clipboardData.setData('text/plain',t);e.preventDefault()}};
+ a.addEventListener('copy',onCopy);document.body.appendChild(a);
+ try{a.focus({preventScroll:true});a.select();a.setSelectionRange(0,a.value.length);return document.execCommand('copy')===true}
+ catch(e){return false}
+ finally{a.remove();if(prev&&prev.isConnected)prev.focus({preventScroll:true});if(sel&&ranges.length){sel.removeAllRanges();ranges.forEach(r=>sel.addRange(r))}}
+}
+function copyManually(t,label){
+ if(!S||$('#app').hidden)return;
+ const m=$('#modal');
+ m.innerHTML=`<div class='mc' role='dialog' aria-modal='true' aria-labelledby='copy-title'><h3 id='copy-title'></h3><p class='mut copy-help'>Automatic copy is unavailable. Touch and hold the text, then choose Select all and Copy.</p><textarea id='copy-text' class='copy-text' readonly spellcheck='false' aria-label='Text to copy'></textarea><button class='btn ghost' data-act='mclose'>Close</button></div>`;
+ m.querySelector('h3').textContent=label;m.querySelector('textarea').value=t;m.hidden=false;
+}
+async function copy(t,label){
+ const key=KEY,done=()=>toast('Copied ✓');
+ // WebViews can omit or deny the Clipboard API. Try selection-based copy while the tap is still active.
+ if(window.PavootNative&&copyWithSelection(t))return done();
+ try{if(window.isSecureContext&&navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){await navigator.clipboard.writeText(t);if(key===KEY)done();return}}catch(e){}
+ if(key!==KEY)return;
+ if(!window.PavootNative&&copyWithSelection(t))return done();
+ copyManually(t,label);
+}
 function signOut(msg){nat(null);KEY=null;ls(LK,null);ls(LS,null);S=null;showLogin(msg)}
 function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||''}
 async function doLogin(){const v=$('#kin').value.trim(),m=v.match(/k=([A-Za-z0-9_-]+)/),k=m?m[1]:v;if(!k)return;$('#lerr').textContent='Checking…';try{const d=await rpc('hr_state',{},k);KEY=k;ls(LK,k);$('#login').hidden=true;$('#app').hidden=false;OK=1;load(d);sync()}catch(e){$('#lerr').textContent=e.code==='28000'?'That key was not recognised':'Could not connect: '+e.message}}
@@ -196,7 +222,7 @@ case 'setsave':{const ws=Number($('#sw').value);if(ws!==wst())WSEL=null;act('hr_
 case 'wgsave':{const w=$('#wkw').value,v=$('#wkg').value.trim(),g=Number(v);if(v===''||!(g>=0&&g<=120)){toast('Enter 0 to 120 hours');break}WSEL=pymd(w);act('hr_set_week_goal',{p_week:w,p_goal:g},'Week goal saved ✓');break}
 case 'wgclear':{const w=$('#wkw').value;WSEL=pymd(w);act('hr_set_week_goal',{p_week:w,p_goal:null},'Back to the default goal ✓');break}
 case 'wgdel':act('hr_set_week_goal',{p_week:el.dataset.w,p_goal:null},'Custom week goal removed ✓');break;
-case 'copy':copy(el.dataset.t);break;
+case 'copy':copy(el.dataset.t,el.textContent.trim());break;
 case 'signout':if(confirm('Sign out on this device?'))signOut();break;
 case 'msave':saveEdit();break;
 case 'mdel':delEdit();break;

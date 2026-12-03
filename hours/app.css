@@ -209,3 +209,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chip.mastersc i,.masterstag{background:#c9aeff22;color:#e3d4ff}.nwsum.masterssum{border-color:#c9aeff40;background:#c9aeff0e;color:#d9c6ff}.nwsum.masterssum+ .nwsum{margin-top:6px}.masterscard h2{color:#d9c6ff}.nwt.masterst{color:#d9c6ff}.day>span:last-child{text-align:right}.day .nwt{white-space:nowrap}.chrow .mastersl{min-width:64px}
 
 .chip.mastersc{border-color:#c9aeff55}.chip.mastersc i{font-size:17px}
+
+.copy-help{margin:0;font-size:13px}.copy-text{width:100%;height:clamp(104px,35vh,240px);box-sizing:border-box;resize:none;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:12px;font:14px/1.45 monospace;user-select:text;-webkit-user-select:text;touch-action:auto}
