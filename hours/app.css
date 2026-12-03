@@ -202,3 +202,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .saldo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 8px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13px}.saldo b{font-size:16px}.saldo small{flex-basis:100%;text-align:center;font-size:11px;color:var(--mut)}
 
 /* v19 + button: add a time entry manually (any date) */.fab{position:fixed;right:max(16px,calc(50vw - 394px));bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;font-size:32px;font-weight:400;line-height:1;color:#062026;background:linear-gradient(135deg,#05a5bf,#7fc998);box-shadow:0 8px 22px #0009,0 4px 14px #24bdbb55;z-index:10;cursor:pointer;display:grid;place-items:center;padding:0}.fab:active{transform:scale(.92)}
+
+/* v21: Ana’s study category */
+.tbar.masters .tk{border-color:#c9aeff88;background:#c9aeff22}.tbar.masters .tk small,.mastersl,.masterst{color:#c9aeff}
+.tbar.masters.run{border-color:#c9aeff77;background:linear-gradient(135deg,#302541,#221c2c);box-shadow:0 12px 32px #c9aeff22}.tbar.masters.run #tbtn{background:linear-gradient(135deg,#c9aeff,#e3d4ff)}
+.chip.mastersc i,.masterstag{background:#c9aeff22;color:#e3d4ff}.nwsum.masterssum{border-color:#c9aeff40;background:#c9aeff0e;color:#d9c6ff}.nwsum.masterssum+ .nwsum{margin-top:6px}.masterscard h2{color:#d9c6ff}.nwt.masterst{color:#d9c6ff}.day>span:last-child{text-align:right}.day .nwt{white-space:nowrap}.chrow .mastersl{min-width:64px}
+
+.chip.mastersc{border-color:#c9aeff55}.chip.mastersc i{font-size:17px}
