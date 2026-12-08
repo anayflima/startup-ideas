@@ -252,8 +252,7 @@ enum Actions {
         NotificationCenter.default.post(name: .hoursChanged, object: nil)
     }
 
-    static func signOut() async {
-        Store.key = nil
+    static func clearSignedOutState() async {
         Store.snap = nil
         reloadWidgets()
         if let f = onApply { await f(nil) }

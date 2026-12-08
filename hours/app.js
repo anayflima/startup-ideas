@@ -10,6 +10,14 @@ function wdl(){return [0,1,2,3,4,5,6].map(i=>WDF[(wst()+i)%7].slice(0,3))}
 const LVN=['Rookie','Builder','Grinder','Machine','Unstoppable','Legend','Mythic'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function nat(d){try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.hours,j=d?JSON.stringify(d):null;if(h)h.postMessage(d?{key:KEY,state:j}:{signout:true});if(window.PavootNative){if(d)window.PavootNative.state(KEY||'',j);else window.PavootNative.signout()}}catch(e){}}
+async function restoreIOSKey(){
+  try{
+    const bridge=window.webkit?.messageHandlers?.hoursRestore;
+    if(!bridge)return null;
+    const key=await bridge.postMessage(null);
+    return typeof key==='string'&&/^[A-Za-z0-9_-]+$/.test(key)?key:null;
+  }catch(e){return null}
+}
 let KEY=ls(LK);
 {const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);if(m){KEY=m[1];ls(LK,KEY);ls(LS,null);history.replaceState(null,'',location.pathname+location.search)}}
 let P={},M={},NEXT=ls('pavootHours.category')||(ls('pavootHours.nw')==='1'?'personal':'work'),S=null,OFF=0,D={},PEND=0,OK=0,SEQ=0,REFR=0,MID=null,Q=Promise.resolve(),TOK=null,TOKT=0,TT=null;
@@ -19,7 +27,7 @@ async function token(f){if(!f&&TOK&&Date.now()-TOKT<240000)return TOK;const r=aw
 async function rpc(fn,args,key){for(let i=0;i<2;i++){const t=await token(i>0);const r=await fetch(API_R+'/rpc/'+fn,{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:key||KEY},args||{}))});const d=await r.json().catch(()=>null);if(r.ok)return d;if(i===0&&r.status===401&&!(d&&d.code==='28000'))continue;const er=new Error((d&&d.message)||('HTTP '+r.status));er.code=d&&d.code;throw er}}
 function now(){return Date.now()+OFF}
 function load(d,cached){S={me:d.me,users:d.users||[],settings:d.settings||{},off:d.off||[],wg:d.week_goals||[],entries:[]};S.entries=(d.entries||[]).map(x=>({id:x.id,u:x.u,s:+new Date(x.s),e:x.e?+new Date(x.e):null,...readEntry(x)}));S.entries.sort((a,b)=>a.s-b.s);if(!cached){OFF=new Date(d.now).getTime()-Date.now();ls(LS,JSON.stringify(d));nat(d);setTimeout(()=>migLunch(d),0)}safeRender()}
-async function refresh(){if(!KEY||REFR||PEND)return;REFR=1;const q=SEQ;try{const d=await rpc('hr_state');OK=1;if(q===SEQ&&!PEND)load(d)}catch(e){OK=0;if(e.code==='28000'){REFR=0;signOut('That key was not recognised. Paste it again.');return}}finally{REFR=0;sync()}}
+async function refresh(){if(!KEY||REFR||PEND)return;REFR=1;const q=SEQ,key=KEY;try{const d=await rpc('hr_state',{},key);if(key!==KEY)return;OK=1;if(q===SEQ&&!PEND)load(d)}catch(e){if(key!==KEY)return;OK=0;if(e.code==='28000'){REFR=0;signOut('That key was not recognised. Paste it again.');return}}finally{REFR=0;sync()}}
 function act(fn,args,msg){SEQ++;PEND++;sync();Q=Q.then(async()=>{let bad=0;try{const d=await rpc(fn,args);OK=1;if(PEND===1)load(d);if(msg)toast(msg)}catch(e){bad=1;toast('⚠️ '+(e.message||e))}finally{PEND--;sync();if(bad)refresh()}});return Q}
 function sync(){const d=$('#dot');if(d)d.className='dot'+(PEND?' busy':OK?' on':'')}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -237,7 +245,15 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='wkw'){WSEL=py
 setInterval(tick,1000);setInterval(()=>{if(!document.hidden)refresh()},20000);setInterval(()=>{if(!document.hidden&&S)safeRender()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('online',refresh);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-(function boot(){if(!KEY){showLogin();return}$('#login').hidden=true;$('#app').hidden=false;let c=null;try{c=JSON.parse(ls(LS))}catch(e){}if(c&&c.me)load(c,true);else $('#main').innerHTML=`<div class='empty'>Loading…</div>`;refresh()})();
+(async function boot(){
+  const restored=!KEY&&await restoreIOSKey();
+  if(restored){KEY=restored;ls(LK,KEY);ls(LS,null)}
+  if(!KEY){showLogin();return}
+  $('#login').hidden=true;$('#app').hidden=false;
+  let c=null;try{if(!restored)c=JSON.parse(ls(LS))}catch(e){}
+  if(c&&c.me)load(c,true);else $('#main').innerHTML=`<div class='empty'>Loading…</div>`;
+  refresh();
+})();
 ;(function(){var i=document.getElementById('tnote');if(!i)return;var L='What are you working on?',T='Working on…';function w(){var c=document.createElement('canvas').getContext('2d'),s=getComputedStyle(i);c.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;return c.measureText(L).width}function fit(){if(!i.clientWidth)return;if(!S||(running(S.me)?.c||nextCat())==='work')i.placeholder=w()>i.clientWidth-2?T:L}if(window.ResizeObserver)new ResizeObserver(fit).observe(i);addEventListener('resize',fit);fit()})();
 function vStatsNW(){const r=rng(),base=vStats(),mark=base.indexOf("<div class='grid2'>");return (mastersEnabled()?base.slice(0,mark)+categorySummary(r.a,r.b)+base.slice(mark)+mastersCard(r):base)+nwCard(r)}
 function mastersCard(r){
