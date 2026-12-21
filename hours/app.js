@@ -43,9 +43,8 @@ function tm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'
 function dl(t,o){return new Date(t).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'})}
 // Entry clocks follow the date worked, not the viewer's current phone zone.
 const ZRH='Europe/Zurich', SAO='America/Sao_Paulo', TRIP='2026-12-20', zoneClocks=new Map();
-const DEVICE_ZONE=Intl.DateTimeFormat().resolvedOptions().timeZone;
 function anaClock(u){return String(u).toLowerCase()==='ana'||/^ana(?:\s|$)/i.test(user(u).name)}
-function dateZone(k,u){return k<TRIP?ZRH:anaClock(u)?SAO:DEVICE_ZONE}
+function dateZone(k,u){return k<TRIP?ZRH:anaClock(u)?SAO:ZRH}
 const tripAt=new Map();function entryZone(t,u){const dest=dateZone(TRIP,u);if(!tripAt.has(dest))tripAt.set(dest,Math.max(instant(TRIP,'00:00',ZRH),instant(TRIP,'00:00',dest)));return t<tripAt.get(dest)?ZRH:dest}
 function wall(t,z){let f=zoneClocks.get(z);if(!f){f=new Intl.DateTimeFormat('en-GB',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});zoneClocks.set(z,f)}const q={};for(const p of f.formatToParts(t))if(p.type!=='literal')q[p.type]=p.value;return {k:q.year+'-'+q.month+'-'+q.day,tm:q.hour+':'+q.minute,sec:+q.second}}
 function shiftKey(k,n){return new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)}
