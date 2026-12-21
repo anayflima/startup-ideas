@@ -41,11 +41,12 @@ function fmtH1(h){return (Math.round((h||0)*10)/10)+'h'}
 function fmtC(ms){const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function tm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function dl(t,o){return new Date(t).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'})}
-// Entry clocks follow the date worked, not the viewer's current phone zone.
+// Ana’s travel display is scoped to her signed-in account, not everyone viewing her entries.
 const ZRH='Europe/Zurich', SAO='America/Sao_Paulo', TRIP='2026-12-20', zoneClocks=new Map();
 function anaClock(u){return String(u).toLowerCase()==='ana'||/^ana(?:\s|$)/i.test(user(u).name)}
-function dateZone(k,u){return k<TRIP?ZRH:anaClock(u)?SAO:ZRH}
-const tripAt=new Map();function entryZone(t,u){const dest=dateZone(TRIP,u);if(!tripAt.has(dest))tripAt.set(dest,Math.max(instant(TRIP,'00:00',ZRH),instant(TRIP,'00:00',dest)));return t<tripAt.get(dest)?ZRH:dest}
+function viewerZone(){return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
+function dateZone(k,u){return !anaClock(S.me)?viewerZone():k<TRIP?ZRH:anaClock(u)?SAO:ZRH}
+const tripAt=new Map();function entryZone(t,u){if(!anaClock(S.me))return viewerZone();const dest=dateZone(TRIP,u);if(!tripAt.has(dest))tripAt.set(dest,Math.max(instant(TRIP,'00:00',ZRH),instant(TRIP,'00:00',dest)));return t<tripAt.get(dest)?ZRH:dest}
 function wall(t,z){let f=zoneClocks.get(z);if(!f){f=new Intl.DateTimeFormat('en-GB',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});zoneClocks.set(z,f)}const q={};for(const p of f.formatToParts(t))if(p.type!=='literal')q[p.type]=p.value;return {k:q.year+'-'+q.month+'-'+q.day,tm:q.hour+':'+q.minute,sec:+q.second}}
 function shiftKey(k,n){return new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)}
 const midnights=new Map();function instant(k,h,z){const key=h==='00:00'?k+'|'+z:null;if(key&&midnights.has(key))return midnights.get(key);const want=Date.parse(k+'T'+h+'Z');let t=want;for(let i=0;i<4;i++){const w=wall(t,z),diff=want-Date.parse(w.k+'T'+w.tm+':'+String(w.sec).padStart(2,'0')+'Z');if(!diff){if(key)midnights.set(key,t);return t}t+=diff}return NaN}
